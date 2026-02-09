@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  spark-etl:
+    image: bitnami/spark:3.5
+    container_name: pyspark-local-etl
+    user: root
+    volumes:
+      - ./:/app
+    working_dir: /app
+    environment:
+      - SPARK_MODE=master
+    command: >
+      /bin/bash -c "
+      pip install boto3 moto pandas &&
+      python tests/local_runner.py
+      "
